@@ -1,9 +1,15 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Sum
 from images.models import Patient, RetinaImage
 from detection.models import DetectionResult
 from tracking.models import PatientVisit
+
+
+def landing_page(request):
+    if request.user.is_authenticated:
+        return redirect('dashboard:home')
+    return render(request, 'landing.html')
 
 @login_required
 def home(request):

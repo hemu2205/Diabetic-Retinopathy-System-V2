@@ -2,66 +2,81 @@
 {% load crispy_forms_tags %}
 
 {% block title %}Upload Image - RetinaDetect{% endblock %}
+{% block page_title %}Upload Image{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Upload Retina Image</h2>
-            <a href="{% url 'images:image_list' %}" class="btn btn-outline-secondary">
-                <i class="fas fa-arrow-left me-2"></i>Back to Images
-            </a>
-        </div>
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in-up stagger-1">
+    <div>
+        <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.25rem;">Upload Retina Image</h2>
+        <p style="font-size:.875rem;color:var(--text2);margin:0;">Add a new patient scan to the system for analysis.</p>
     </div>
+    <a href="{% url 'images:image_list' %}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back
+    </a>
 </div>
 
 <div class="row justify-content-center">
     <div class="col-md-8">
-        <div class="card">
+        <div class="glass-card mb-4 fade-in-up stagger-2" style="padding:0;">
             <div class="card-header">
-                <h5 class="card-title mb-0">
-                    <i class="fas fa-upload me-2"></i>Upload New Image
-                </h5>
+                <span style="font-weight:600;color:var(--text1);font-family:var(--font-display);">
+                    <i class="fas fa-upload me-2" style="color:var(--cyan);"></i>Upload Scan
+                </span>
             </div>
             <div class="card-body">
                 <form method="post" enctype="multipart/form-data">
                     {% csrf_token %}
-                    {{ form|crispy }}
+                    <div class="upload-zone mb-4" id="uploadZone">
+                        <i class="fas fa-cloud-upload-alt upload-zone__icon"></i>
+                        <h4 style="font-family:var(--font-display);font-size:1.125rem;margin-bottom:.5rem;">Drag & drop image here</h4>
+                        <p style="font-size:.875rem;color:var(--text2);margin-bottom:0;">or click to browse from your computer</p>
+                        <div class="upload-zone__filename" style="display:none;margin-top:1rem;color:var(--cyan);font-family:var(--font-mono);font-size:.875rem;"></div>
+                        <div style="display:none;">
+                            {{ form.original_image|as_crispy_field }}
+                        </div>
+                    </div>
                     
-                    <div class="mt-4">
-                        <button type="submit" class="btn btn-primary">
+                    <div class="mb-4">
+                        {{ form.patient|as_crispy_field }}
+                    </div>
+                    
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-glow w-100" style="height:44px;font-size:.9375rem;font-weight:600;">
                             <i class="fas fa-upload me-2"></i>Upload Image
                         </button>
-                        <a href="{% url 'images:image_list' %}" class="btn btn-secondary">Cancel</a>
                     </div>
                 </form>
             </div>
         </div>
         
-        <div class="card mt-4">
+        <div class="glass-card fade-in-up stagger-3" style="padding:0;">
             <div class="card-header">
-                <h6 class="card-title mb-0">Supported Formats</h6>
+                <span style="font-weight:600;color:var(--text1);font-family:var(--font-display);">Supported Formats</span>
             </div>
             <div class="card-body">
-                <div class="row text-center">
+                <div class="row text-center g-3">
                     <div class="col-md-4">
-                        <i class="fas fa-file-image fa-2x text-primary mb-2"></i>
-                        <h6>JPEG</h6>
-                        <small class="text-muted">Best for standard quality</small>
+                        <div style="width:48px;height:48px;border-radius:12px;background:rgba(100,80,255,.1);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--accent);"><i class="fas fa-file-image fa-lg"></i></div>
+                        <h6 style="font-family:var(--font-display);font-size:.9375rem;margin-bottom:.25rem;">JPEG</h6>
+                        <small style="color:var(--text2);font-size:.75rem;">Standard quality</small>
                     </div>
                     <div class="col-md-4">
-                        <i class="fas fa-file-image fa-2x text-success mb-2"></i>
-                        <h6>PNG</h6>
-                        <small class="text-muted">Lossless format</small>
+                        <div style="width:48px;height:48px;border-radius:12px;background:rgba(0,220,200,.1);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--cyan);"><i class="fas fa-file-image fa-lg"></i></div>
+                        <h6 style="font-family:var(--font-display);font-size:.9375rem;margin-bottom:.25rem;">PNG</h6>
+                        <small style="color:var(--text2);font-size:.75rem;">Lossless format</small>
                     </div>
                     <div class="col-md-4">
-                        <i class="fas fa-file-image fa-2x text-info mb-2"></i>
-                        <h6>TIFF</h6>
-                        <small class="text-muted">High quality medical images</small>
+                        <div style="width:48px;height:48px;border-radius:12px;background:rgba(245,158,11,.1);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--warn);"><i class="fas fa-file-image fa-lg"></i></div>
+                        <h6 style="font-family:var(--font-display);font-size:.9375rem;margin-bottom:.25rem;">TIFF</h6>
+                        <small style="color:var(--text2);font-size:.75rem;">High quality medical</small>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/upload-zone.js"></script>
 {% endblock %}

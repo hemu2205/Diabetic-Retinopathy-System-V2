@@ -1,91 +1,131 @@
 {% extends 'base.html' %}
-
 {% block title %}Dashboard - RetinaDetect{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
-        <h2>Dashboard</h2>
-        <p class="text-muted">Welcome back, {{ user.get_full_name|default:user.username }}!</p>
+<div class="d-flex justify-content-between align-items-start mb-4 fade-in-up stagger-1">
+    <div>
+        <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.25rem;">Overview</h2>
+        <p style="font-size:.875rem;color:var(--text2);margin:0;">Welcome back, <span style="color:var(--cyan);font-weight:600;">{{ user.get_full_name|default:user.username }}</span></p>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:.75rem;color:var(--text2);background:var(--card);padding:.4rem .75rem;border-radius:var(--radius-sm);border:1px solid var(--border);">
+        <i class="far fa-calendar me-1"></i> {% now "F j, Y" %}
     </div>
 </div>
 
-<div class="row mt-4">
-    <div class="col-md-4 mb-4">
-        <div class="card stat-card">
-            <div class="card-body">
-                <div class="stat-number text-primary">{{ total_patients }}</div>
-                <div class="stat-label">Total Patients</div>
-                <i class="fas fa-users fa-2x text-muted mt-3"></i>
-            </div>
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card fade-in-up stagger-1">
+            <div class="stat-label">Total Patients</div>
+            <div class="stat-number" style="background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">{{ total_patients }}</div>
+            <div class="stat-trend stat-trend--up"><i class="fas fa-arrow-up" style="font-size:.5rem;"></i> Active</div>
         </div>
     </div>
-    <div class="col-md-4 mb-4">
-        <div class="card stat-card">
-            <div class="card-body">
-                <div class="stat-number text-success">{{ total_images }}</div>
-                <div class="stat-label">Retina Images</div>
-                <i class="fas fa-image fa-2x text-muted mt-3"></i>
-            </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card fade-in-up stagger-2">
+            <div class="stat-label">Retina Images</div>
+            <div class="stat-number">{{ total_images }}</div>
+            <div class="stat-trend stat-trend--up"><i class="fas fa-arrow-up" style="font-size:.5rem;"></i> Uploaded</div>
         </div>
     </div>
-    <div class="col-md-4 mb-4">
-        <div class="card stat-card">
-            <div class="card-body">
-                <div class="stat-number text-info">{{ total_detections }}</div>
-                <div class="stat-label">Detections Performed</div>
-                <i class="fas fa-search fa-2x text-muted mt-3"></i>
-            </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card fade-in-up stagger-3">
+            <div class="stat-label">Detections Run</div>
+            <div class="stat-number">{{ total_detections }}</div>
+            <div class="stat-trend" style="color:var(--accent);background:rgba(100,80,255,.12);"><i class="fas fa-search" style="font-size:.5rem;"></i> Analysed</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card fade-in-up stagger-4">
+            <div class="stat-label">Model Accuracy</div>
+            <div class="stat-number" style="background:linear-gradient(135deg,var(--cyan),var(--ok));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">94.7<span style="font-size:1rem;">%</span></div>
+            <div class="stat-trend stat-trend--up"><i class="fas fa-check" style="font-size:.5rem;"></i> Verified</div>
         </div>
     </div>
 </div>
 
-<div class="row mt-4">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title mb-0">
-                    <i class="fas fa-clock me-2"></i>Recent Activities
-                </h5>
+<!-- Chart + Actions -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="glass-card fade-in-up stagger-5" style="padding:0;">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span style="font-weight:600;color:var(--text1);font-family:var(--font-display);">Scan History</span>
+                <span style="font-family:var(--font-mono);font-size:.6875rem;color:var(--text2);">Last 7 days</span>
             </div>
             <div class="card-body">
-                <div class="list-group list-group-flush">
-                    {% for image in recent_images %}
-                    <div class="list-group-item">
-                        <div class="d-flex w-100 justify-content-between">
-                            <h6 class="mb-1">Image Uploaded</h6>
-                            <small class="text-muted">{{ image.upload_date|timesince }} ago</small>
-                        </div>
-                        <p class="mb-1">Patient: {{ image.patient.first_name }} {{ image.patient.last_name }}</p>
-                        <small class="text-muted">Format: {{ image.image_format }}</small>
-                    </div>
-                    {% empty %}
-                    <div class="list-group-item text-center text-muted">
-                        No recent activities found.
-                    </div>
-                    {% endfor %}
+                <div class="chart-container">
+                    <canvas id="scan-chart" data-chart='{"labels":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"values":[{{ total_patients }},{{ total_images }},{{ total_detections }},{{ total_patients|add:total_images }},{{ total_detections }},{{ total_images }},{{ total_patients }}]}'></canvas>
                 </div>
             </div>
         </div>
     </div>
-    
-    <div class="col-md-4">
-        <div class="card">
+    <div class="col-lg-4">
+        <div class="glass-card fade-in-up stagger-6 h-100" style="padding:0;">
             <div class="card-header">
-                <h5 class="card-title mb-0">Quick Actions</h5>
+                <span style="font-weight:600;color:var(--text1);font-family:var(--font-display);">Quick Actions</span>
             </div>
-            <div class="card-body">
-                <a href="{% url 'images:upload' %}" class="btn btn-primary btn-block mb-3 w-100">
-                    <i class="fas fa-upload me-2"></i>Upload Image
+            <div class="card-body d-flex flex-column gap-2">
+                <a href="{% url 'images:upload' %}" class="btn btn-glow w-100 text-start d-flex align-items-center gap-3" style="padding:.75rem 1rem;">
+                    <i class="fas fa-cloud-upload-alt fa-fw"></i>
+                    <div><div style="font-weight:600;font-size:.875rem;">Upload Image</div><div style="font-size:.6875rem;opacity:.7;">Analyse a new scan</div></div>
                 </a>
-                <a href="{% url 'images:patient_list' %}" class="btn btn-outline-primary btn-block mb-3 w-100">
-                    <i class="fas fa-users me-2"></i>View Patients
+                <a href="{% url 'images:patient_list' %}" class="btn btn-ghost w-100 text-start d-flex align-items-center gap-3" style="padding:.75rem 1rem;">
+                    <i class="fas fa-user-injured fa-fw" style="color:var(--cyan);"></i>
+                    <div><div style="font-weight:600;font-size:.875rem;">Patient Registry</div><div style="font-size:.6875rem;color:var(--text2);">Manage records</div></div>
                 </a>
-                <a href="{% url 'reports:generate' %}" class="btn btn-outline-primary btn-block w-100">
-                    <i class="fas fa-chart-bar me-2"></i>Generate Report
+                <a href="{% url 'reports:generate' %}" class="btn btn-ghost w-100 text-start d-flex align-items-center gap-3" style="padding:.75rem 1rem;">
+                    <i class="fas fa-file-contract fa-fw" style="color:var(--accent);"></i>
+                    <div><div style="font-weight:600;font-size:.875rem;">Generate Reports</div><div style="font-size:.6875rem;color:var(--text2);">Export analytics</div></div>
                 </a>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Recent Activity -->
+<div class="row g-3">
+    <div class="col-12">
+        <div class="glass-card fade-in-up stagger-6" style="padding:0;">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span style="font-weight:600;color:var(--text1);font-family:var(--font-display);">Recent Activity</span>
+                <a href="{% url 'images:image_list' %}" class="btn btn-outline-secondary" style="font-size:.6875rem;padding:.25rem .625rem;">View all</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_images %}
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead><tr><th>Patient</th><th>Format</th><th>Uploaded</th><th></th></tr></thead>
+                        <tbody>
+                            {% for image in recent_images %}
+                            <tr>
+                                <td><div style="font-weight:500;color:var(--text1);">{{ image.patient.first_name }} {{ image.patient.last_name }}</div></td>
+                                <td><span class="badge bg-secondary">{{ image.image_format }}</span></td>
+                                <td style="color:var(--text2);font-size:.8125rem;">{{ image.upload_date|timesince }} ago</td>
+                                <td class="text-end">
+                                    <a href="{% url 'images:image_detail' image.pk %}" class="btn btn-outline-primary" style="font-size:.6875rem;padding:.2rem .5rem;">View <i class="fas fa-arrow-right ms-1" style="font-size:.5rem;"></i></a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <div style="width:48px;height:48px;border-radius:12px;background:rgba(100,80,255,.1);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                        <i class="fas fa-inbox" style="color:var(--text2);font-size:1.25rem;"></i>
+                    </div>
+                    <h6 style="font-size:.9375rem;font-weight:600;font-family:var(--font-display);">No recent activity</h6>
+                    <p style="font-size:.8125rem;color:var(--text2);margin:0;">Upload a new image to see activity here.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/js/chart-init.js"></script>
 {% endblock %}

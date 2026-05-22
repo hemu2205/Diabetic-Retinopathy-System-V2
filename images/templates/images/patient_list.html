@@ -1,93 +1,83 @@
 {% extends 'base.html' %}
-
 {% block title %}Patients - RetinaDetect{% endblock %}
+{% block page_title %}Patient Registry{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Patient Management</h2>
-            <div>
-                <a href="{% url 'images:patient_create' %}" class="btn btn-primary">
-                    <i class="fas fa-plus me-2"></i>Add New Patient
-                </a>
-            </div>
-        </div>
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in-up stagger-1">
+    <div>
+        <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.25rem;">Patient Management</h2>
+        <p style="font-size:.875rem;color:var(--text2);margin:0;">Manage patient records and view their history.</p>
     </div>
+    <a href="{% url 'images:patient_create' %}" class="btn btn-glow" style="padding:.5rem 1rem;">
+        <i class="fas fa-plus me-2"></i>New Patient
+    </a>
 </div>
 
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title mb-0">
-                    <i class="fas fa-users me-2"></i>Patient List
-                </h5>
-            </div>
-            <div class="card-body">
-                {% if patients %}
-                <div class="table-responsive">
-                    <table class="table table-hover">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Patient ID</th>
-                                <th>Name</th>
-                                <th>Date of Birth</th>
-                                <th>Gender</th>
-                                <th>Images</th>
-                                <th>Last Visit</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for patient in patients %}
-                            <tr>
-                                <td>
-                                    <strong>{{ patient.patient_id }}</strong>
-                                </td>
-                                <td>
-                                    {{ patient.first_name }} {{ patient.last_name }}
-                                </td>
-                                <td>{{ patient.date_of_birth }}</td>
-                                <td>
-                                    <span class="badge bg-secondary">{{ patient.get_gender_display }}</span>
-                                </td>
-                                <td>
-                                    <span class="badge bg-info">{{ patient.image_count }}</span>
-                                </td>
-                                <td>
-                                    <small class="text-muted">{{ patient.created_at|date:"M d, Y" }}</small>
-                                </td>
-                                <td>
-                                    <div class="btn-group btn-group-sm">
-                                        <a href="{% url 'images:patient_detail' patient.pk %}" class="btn btn-outline-primary" title="View Details">
-                                            <i class="fas fa-eye"></i>
-                                        </a>
-                                        <a href="{% url 'images:patient_update' patient.pk %}" class="btn btn-outline-secondary" title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a href="{% url 'tracking:patient_progress' patient.pk %}" class="btn btn-outline-success" title="View Progress">
-                                            <i class="fas fa-chart-line"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-                {% else %}
-                <div class="text-center py-5">
-                    <i class="fas fa-users fa-4x text-muted mb-3"></i>
-                    <h4>No Patients Found</h4>
-                    <p class="text-muted">Get started by adding your first patient.</p>
-                    <a href="{% url 'images:patient_create' %}" class="btn btn-primary">
-                        <i class="fas fa-plus me-2"></i>Add First Patient
-                    </a>
-                </div>
-                {% endif %}
-            </div>
+<div class="glass-card fade-in-up stagger-2" style="padding:0;">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span style="font-weight:600;color:var(--text1);font-family:var(--font-display);">
+            <i class="fas fa-users me-2" style="color:var(--cyan);"></i>Patient List
+        </span>
+        {% if patients %}<span style="font-family:var(--font-mono);font-size:.6875rem;color:var(--text2);">{{ patients|length }} patients</span>{% endif %}
+    </div>
+    <div class="card-body p-0">
+        {% if patients %}
+        <div class="table-responsive">
+            <table class="table table-sortable mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Images</th>
+                        <th>Enrolled</th>
+                        <th data-no-sort></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td style="font-family:var(--font-mono);color:var(--cyan);font-weight:700;">{{ patient.patient_id }}</td>
+                        <td><div style="font-weight:500;color:var(--text1);">{{ patient.first_name }} {{ patient.last_name }}</div></td>
+                        <td style="font-family:var(--font-mono);font-size:.875rem;">{{ patient.date_of_birth }}</td>
+                        <td><span class="badge bg-secondary">{{ patient.get_gender_display }}</span></td>
+                        <td><span class="badge bg-info">{{ patient.image_count }}</span></td>
+                        <td style="font-size:.8125rem;color:var(--text2);" data-sort="{{ patient.created_at|date:'Y-m-d' }}">{{ patient.created_at|date:"M d, Y" }}</td>
+                        <td class="text-end">
+                            <div class="d-flex gap-1 justify-content-end">
+                                <a href="{% url 'images:patient_detail' patient.pk %}" class="btn btn-outline-primary" style="font-size:.6875rem;padding:.2rem .5rem;" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'images:patient_update' patient.pk %}" class="btn btn-outline-secondary" style="font-size:.6875rem;padding:.2rem .5rem;" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'tracking:patient_progress' patient.pk %}" class="btn btn-outline-success" style="font-size:.6875rem;padding:.2rem .5rem;color:var(--ok);border-color:rgba(16,185,129,0.3);" title="View Progress">
+                                    <i class="fas fa-chart-line"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
+        {% else %}
+        <div class="text-center py-5">
+            <div style="width:48px;height:48px;border-radius:12px;background:rgba(0,220,200,.1);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--cyan);">
+                <i class="fas fa-users fa-lg"></i>
+            </div>
+            <h4 style="font-family:var(--font-display);font-size:1.125rem;font-weight:700;">No Patients Found</h4>
+            <p style="font-size:.875rem;color:var(--text2);margin-bottom:1.25rem;">Get started by adding your first patient.</p>
+            <a href="{% url 'images:patient_create' %}" class="btn btn-glow">
+                <i class="fas fa-plus me-2"></i>Add First Patient
+            </a>
+        </div>
+        {% endif %}
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/table-sort.js"></script>
 {% endblock %}

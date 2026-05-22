@@ -76,16 +76,16 @@ def generate_detection_pdf(request, patient):
         ["Date of Birth:", patient.date_of_birth.strftime("%Y-%m-%d")],
         ["Gender:", patient.get_gender_display()],
     ]
-    patient_table = Table(patient_info, colWidths=[2*inch, 4*inch])
+    patient_table = Table(patient_info, colWidths=[2.5*inch, 3.5*inch], hAlign='LEFT')
     patient_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
-        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('BACKGROUND', (0, 0), (0, -1), colors.HexColor('#0d0d2b')), # Dark navy
+        ('TEXTCOLOR', (0, 0), (0, -1), colors.whitesmoke),
         ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-        ('FONTSIZE', (0, 0), (-1, 0), 12),
-        ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
-        ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
-        ('GRID', (0, 0), (-1, -1), 1, colors.black)
+        ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, -1), 11),
+        ('PADDING', (0, 0), (-1, -1), 8),
+        ('BACKGROUND', (1, 0), (1, -1), colors.whitesmoke),
+        ('GRID', (0, 0), (-1, -1), 1, colors.lightgrey)
     ]))
     story.append(patient_table)
     story.append(Spacer(1, 20))
@@ -104,19 +104,21 @@ def generate_detection_pdf(request, patient):
             ["Total Microaneurysms Detected", sum(result.microaneurysms_count for result in detection_results)],
             ["Average Confidence Score", f"{sum(result.confidence_score for result in detection_results) / len(detection_results):.2f}"],
         ]
-        summary_table = Table(summary_data, colWidths=[3*inch, 3*inch])
+        summary_table = Table(summary_data, colWidths=[3*inch, 3*inch], hAlign='LEFT')
         summary_table.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, 0), colors.lightblue),
-            ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-            ('GRID', (0, 0), (-1, -1), 1, colors.black),
-            ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+            ('BACKGROUND', (0, 0), (0, -1), colors.HexColor('#00DCC8')), # Cyan
+            ('TEXTCOLOR', (0, 0), (0, -1), colors.black),
+            ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+            ('GRID', (0, 0), (-1, -1), 1, colors.lightgrey),
+            ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+            ('PADDING', (0, 0), (-1, -1), 8),
         ]))
         story.append(summary_table)
         story.append(Spacer(1, 20))
         
         # Detailed Results
         story.append(Paragraph("Detailed Detection Results", styles['Heading3']))
-        detailed_data = [["Image", "Date", "Microaneurysms", "Lesion Area", "Confidence"]]
+        detailed_data = [["Image", "Date", "MAs", "Lesion Area", "Confidence"]]
         
         for result in detection_results:
             detailed_data.append([
@@ -127,17 +129,15 @@ def generate_detection_pdf(request, patient):
                 f"{result.confidence_score:.2f}"
             ])
         
-        detailed_table = Table(detailed_data, colWidths=[1.5*inch, 1*inch, 1*inch, 1*inch, 1*inch])
+        detailed_table = Table(detailed_data, colWidths=[2*inch, 1*inch, 0.8*inch, 1*inch, 1*inch], hAlign='LEFT')
         detailed_table.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#6450FF')), # Header row Violet
             ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
-            ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+            ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-            ('FONTSIZE', (0, 0), (-1, 0), 10),
-            ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
-            ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
-            ('GRID', (0, 0), (-1, -1), 1, colors.black),
-            ('FONTSIZE', (0, 1), (-1, -1), 8),
+            ('FONTSIZE', (0, 0), (-1, -1), 10),
+            ('PADDING', (0, 0), (-1, -1), 8),
+            ('GRID', (0, 0), (-1, -1), 1, colors.lightgrey),
         ]))
         story.append(detailed_table)
     else:
@@ -197,16 +197,16 @@ def generate_progression_pdf(request, patient):
         ["Name:", f"{patient.first_name} {patient.last_name}"],
         ["Date of Birth:", patient.date_of_birth.strftime("%Y-%m-%d")],
     ]
-    patient_table = Table(patient_info, colWidths=[2*inch, 4*inch])
+    patient_table = Table(patient_info, colWidths=[2.5*inch, 3.5*inch], hAlign='LEFT')
     patient_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
-        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('BACKGROUND', (0, 0), (0, -1), colors.HexColor('#0d0d2b')), # Dark navy
+        ('TEXTCOLOR', (0, 0), (0, -1), colors.whitesmoke),
         ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-        ('FONTSIZE', (0, 0), (-1, 0), 12),
-        ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
-        ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
-        ('GRID', (0, 0), (-1, -1), 1, colors.black)
+        ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, -1), 11),
+        ('PADDING', (0, 0), (-1, -1), 8),
+        ('BACKGROUND', (1, 0), (1, -1), colors.whitesmoke),
+        ('GRID', (0, 0), (-1, -1), 1, colors.lightgrey)
     ]))
     story.append(patient_table)
     story.append(Spacer(1, 20))
@@ -236,18 +236,21 @@ def generate_progression_pdf(request, patient):
                 ["Lesion Area Change", f"{area_change:+.2f} px²"],
             ])
         
-        progression_table = Table(progression_info, colWidths=[2.5*inch, 2.5*inch])
+        progression_table = Table(progression_info, colWidths=[3*inch, 3*inch], hAlign='LEFT')
         progression_table.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, 0), colors.lightblue),
-            ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-            ('GRID', (0, 0), (-1, -1), 1, colors.black),
+            ('BACKGROUND', (0, 0), (0, -1), colors.HexColor('#00DCC8')), # Cyan
+            ('TEXTCOLOR', (0, 0), (0, -1), colors.black),
+            ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+            ('GRID', (0, 0), (-1, -1), 1, colors.lightgrey),
+            ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+            ('PADDING', (0, 0), (-1, -1), 8),
         ]))
         story.append(progression_table)
         story.append(Spacer(1, 20))
         
         # Visit Details
         story.append(Paragraph("Visit Details", styles['Heading3']))
-        visit_data = [["Visit", "Date", "Microaneurysms", "Lesion Area", "Progression Score"]]
+        visit_data = [["Visit", "Date", "MAs", "Lesion Area", "Progression Score"]]
         
         for data in progression_data:
             visit_data.append([
@@ -258,16 +261,15 @@ def generate_progression_pdf(request, patient):
                 f"{data.progression_score:+.2f}"
             ])
         
-        visit_table = Table(visit_data, colWidths=[1*inch, 1*inch, 1.2*inch, 1.2*inch, 1.2*inch])
+        visit_table = Table(visit_data, colWidths=[1*inch, 1.2*inch, 0.8*inch, 1.5*inch, 1.5*inch], hAlign='LEFT')
         visit_table.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#6450FF')), # Header row Violet
             ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
-            ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+            ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-            ('FONTSIZE', (0, 0), (-1, 0), 9),
-            ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
-            ('GRID', (0, 0), (-1, -1), 1, colors.black),
-            ('FONTSIZE', (0, 1), (-1, -1), 8),
+            ('FONTSIZE', (0, 0), (-1, -1), 10),
+            ('PADDING', (0, 0), (-1, -1), 8),
+            ('GRID', (0, 0), (-1, -1), 1, colors.lightgrey),
         ]))
         story.append(visit_table)
     else:

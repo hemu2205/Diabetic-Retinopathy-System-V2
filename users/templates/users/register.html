@@ -1,32 +1,44 @@
 {% extends 'base.html' %}
 {% load crispy_forms_tags %}
-
-{% block title %}Register - RetinaDetect{% endblock %}
-
-{% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-        <div class="card shadow">
-            <div class="card-header bg-primary text-white text-center py-4">
-                <h3><i class="fas fa-user-plus me-2"></i>Create Account</h3>
-            </div>
-            <div class="card-body p-4">
-                <form method="post">
-                    {% csrf_token %}
-                    {{ form|crispy }}
-                    <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">
-                        <i class="fas fa-user-plus me-2"></i>Register
-                    </button>
-                </form>
-                
-                <hr class="my-4">
-                
-                <div class="text-center">
-                    <p class="mb-0">Already have an account? 
-                        <a href="{% url 'users:login' %}" class="text-decoration-none">Login here</a>
-                    </p>
+{% block title %}Register - RetinaDetect AI{% endblock %}
+{% block layout %}
+<div class="auth-wrapper">
+    <div class="auth-sidebar d-none d-lg-flex">
+        <div style="position:relative;z-index:1;">
+            <a class="brand-logo mb-5" href="/" style="font-size:1.25rem;font-family:var(--font-display);">
+                <div class="brand-icon" style="width:36px;height:36px;"><i class="fas fa-eye"></i></div> RetinaDetect
+            </a>
+            <h2 style="font-family:var(--font-display);font-size:2.25rem;font-weight:800;line-height:1.1;color:var(--text1);max-width:360px;letter-spacing:-.02em;">Join the clinical screening platform.</h2>
+            <p style="color:var(--text2);margin-top:1rem;font-size:1rem;max-width:360px;line-height:1.65;">Leverage deep learning models trained on peer-reviewed datasets for early diabetic retinopathy detection.</p>
+            <div style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);display:flex;gap:2.5rem;">
+                <div>
+                    <div style="font-family:var(--font-mono);font-size:1.75rem;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--ok));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">5 sec</div>
+                    <div style="font-size:.75rem;color:var(--text2);margin-top:.25rem;">Avg. scan time</div>
+                </div>
+                <div>
+                    <div style="font-family:var(--font-mono);font-size:1.75rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">PDF</div>
+                    <div style="font-size:.75rem;color:var(--text2);margin-top:.25rem;">Reports exportable</div>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="auth-content w-100" style="overflow-y:auto;">
+        <div class="mb-5 d-lg-none text-center mt-4">
+            <a class="brand-logo justify-content-center mb-3" href="/" style="font-size:1.25rem;font-family:var(--font-display);">
+                <div class="brand-icon" style="width:40px;height:40px;"><i class="fas fa-eye"></i></div> RetinaDetect
+            </a>
+        </div>
+        <div class="fade-in-up stagger-1">
+            <div class="mb-4">
+                <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.5rem;">Create account</h2>
+                <p style="color:var(--text2);font-size:.9375rem;margin:0;">Register to gain access to the clinical dashboard.</p>
+            </div>
+            <form method="post" class="mb-4">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-glow w-100 mt-3" style="height:44px;font-size:.9375rem;">Create account <i class="fas fa-user-plus ms-2" style="font-size:.75rem;"></i></button>
+            </form>
+            <p style="text-align:center;color:var(--text2);font-size:.875rem;">Already have an account? <a href="{% url 'users:login' %}" style="color:var(--cyan);font-weight:600;">Sign in</a></p>
         </div>
     </div>
 </div>

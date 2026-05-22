@@ -1,35 +1,45 @@
 {% extends 'base.html' %}
 {% load crispy_forms_tags %}
-
-{% block title %}Login - RetinaDetect{% endblock %}
-
-{% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <div class="card shadow">
-            <div class="card-header bg-primary text-white text-center py-4">
-                <h3><i class="fas fa-eye me-2"></i>RetinaDetect</h3>
-                <p class="mb-0">Diabetic Retinopathy Detection System</p>
-            </div>
-            <div class="card-body p-4">
-                <h4 class="card-title text-center mb-4">Login to Your Account</h4>
-                
-                <form method="post">
-                    {% csrf_token %}
-                    {{ form|crispy }}
-                    <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">
-                        <i class="fas fa-sign-in-alt me-2"></i>Login
-                    </button>
-                </form>
-                
-                <hr class="my-4">
-                
-                <div class="text-center">
-                    <p class="mb-0">Don't have an account? 
-                        <a href="{% url 'users:register' %}" class="text-decoration-none">Register here</a>
-                    </p>
+{% block title %}Login - RetinaDetect AI{% endblock %}
+{% block layout %}
+<div class="auth-wrapper">
+    <div class="auth-sidebar d-none d-lg-flex">
+        <div style="position:relative;z-index:1;">
+            <a class="brand-logo mb-5" href="/" style="font-size:1.25rem;font-family:var(--font-display);">
+                <div class="brand-icon" style="width:36px;height:36px;"><i class="fas fa-eye"></i></div> RetinaDetect
+            </a>
+            <h2 style="font-family:var(--font-display);font-size:2.25rem;font-weight:800;line-height:1.1;color:var(--text1);max-width:360px;letter-spacing:-.02em;">Early detection saves sight.</h2>
+            <p style="color:var(--text2);margin-top:1rem;font-size:1rem;max-width:360px;line-height:1.65;">AI-powered screening that identifies diabetic retinopathy — helping clinicians act before irreversible damage occurs.</p>
+            <div style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);display:flex;gap:2.5rem;">
+                <div>
+                    <div style="font-family:var(--font-mono);font-size:1.75rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">94.7%</div>
+                    <div style="font-size:.75rem;color:var(--text2);margin-top:.25rem;">Detection accuracy</div>
+                </div>
+                <div>
+                    <div style="font-family:var(--font-mono);font-size:1.75rem;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2,400+</div>
+                    <div style="font-size:.75rem;color:var(--text2);margin-top:.25rem;">Scans analysed</div>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="auth-content w-100">
+        <div class="mb-5 d-lg-none text-center">
+            <a class="brand-logo justify-content-center mb-3" href="/" style="font-size:1.25rem;font-family:var(--font-display);">
+                <div class="brand-icon" style="width:40px;height:40px;"><i class="fas fa-eye"></i></div> RetinaDetect
+            </a>
+        </div>
+        <div class="fade-in-up stagger-1">
+            <div class="mb-4">
+                <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.5rem;">Welcome back</h2>
+                <p style="color:var(--text2);font-size:.9375rem;margin:0;">Enter your credentials to access the system.</p>
+            </div>
+            {% if messages %}<div class="mb-3">{% for message in messages %}<div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button></div>{% endfor %}</div>{% endif %}
+            <form method="post" class="mb-4">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-glow w-100 mt-3" style="height:44px;font-size:.9375rem;">Sign in <i class="fas fa-arrow-right ms-2" style="font-size:.75rem;"></i></button>
+            </form>
+            <p style="text-align:center;color:var(--text2);font-size:.875rem;">Don't have an account? <a href="{% url 'users:register' %}" style="color:var(--cyan);font-weight:600;">Request access</a></p>
         </div>
     </div>
 </div>

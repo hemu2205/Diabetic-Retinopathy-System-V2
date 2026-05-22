@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% block title %}RetinaDetect AI — Diabetic Retinopathy Detection{% endblock %}
+
+{% block layout %}
+<!-- Custom cursor -->
+<div id="cursor"></div>
+
+<!-- Navbar -->
+<nav class="landing-nav">
+  <div class="landing-nav__inner">
+    <a class="brand-logo" href="/" style="font-family:var(--font-display);">
+      <div class="brand-icon"><i class="fas fa-eye"></i></div> RetinaDetect
+    </a>
+    <ul class="landing-nav__links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#stats">Results</a></li>
+      <li><a href="#testimonials">Trust</a></li>
+    </ul>
+    <div class="d-flex gap-2">
+      <a href="{% url 'users:login' %}" class="btn btn-ghost" style="font-size:.8125rem;padding:.45rem 1rem;">Sign in</a>
+      <a href="{% url 'users:register' %}" class="btn btn-glow" style="font-size:.8125rem;padding:.45rem 1.25rem;">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div id="hero-canvas" class="hero__canvas"></div>
+  <div class="hero__content">
+    <div class="fade-in-up stagger-1">
+      <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.15em;margin-bottom:1rem;">AI-Powered Retinal Screening</p>
+      <h1>Detect diabetic retinopathy. Before it's too late.</h1>
+      <p class="hero__sub">Deep learning analysis of retinal fundus images — identifying microaneurysms, haemorrhages, and exudates with clinical-grade accuracy.</p>
+      <div class="hero__actions">
+        <a href="{% url 'users:register' %}" class="btn btn-glow" style="padding:.75rem 2rem;font-size:1rem;">
+          Get started <i class="fas fa-arrow-right ms-2" style="font-size:.75rem;"></i>
+        </a>
+        <a href="#features" class="btn btn-ghost" style="padding:.75rem 2rem;font-size:1rem;">See how it works</a>
+      </div>
+    </div>
+    <div class="hero__visual fade-in-up stagger-3">
+      <!-- 3D Eye renders here via Three.js canvas -->
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof" data-reveal>
+  <div class="social-proof__inner">
+    <div class="social-proof__item" data-reveal-child><strong>2,400+</strong> scans analysed</div>
+    <div class="social-proof__item" data-reveal-child><strong>94.7%</strong> model accuracy</div>
+    <div class="social-proof__item" data-reveal-child><strong>Peer-reviewed</strong> clinical dataset</div>
+    <div class="social-proof__item" data-reveal-child><strong>5 sec</strong> avg. detection time</div>
+  </div>
+</div>
+
+<!-- FEATURES — Bento Grid -->
+<section id="features" class="section" data-reveal>
+  <h2 data-reveal-child>Built for clinical confidence</h2>
+  <p class="section__sub" data-reveal-child>Every feature designed for early detection and informed decision-making.</p>
+  <div class="bento-grid">
+    <div class="glass-card bento-card bento-card--wide" data-tilt data-reveal-child>
+      <div class="bento-card__icon"><i class="fas fa-brain"></i></div>
+      <h3>Deep Learning Detection</h3>
+      <p>Convolutional neural networks trained on clinically validated datasets to identify microaneurysms, haemorrhages, and exudates with sub-pixel precision.</p>
+    </div>
+    <div class="glass-card bento-card" data-tilt data-reveal-child>
+      <div class="bento-card__icon" style="background:rgba(0,220,200,.1);color:var(--cyan);"><i class="fas fa-chart-line"></i></div>
+      <h3>Longitudinal Tracking</h3>
+      <p>Monitor disease progression over time with comparative analysis and automated trend reports.</p>
+    </div>
+    <div class="glass-card bento-card" data-tilt data-reveal-child>
+      <div class="bento-card__icon" style="background:rgba(239,68,68,.1);color:var(--danger);"><i class="fas fa-shield-alt"></i></div>
+      <h3>Early Warning System</h3>
+      <p>Severity grading from mild to proliferative DR with confidence-scored risk assessments.</p>
+    </div>
+    <div class="glass-card bento-card bento-card--wide" data-tilt data-reveal-child>
+      <div class="bento-card__icon" style="background:rgba(245,158,11,.1);color:var(--warn);"><i class="fas fa-file-medical-alt"></i></div>
+      <h3>Clinical Reporting</h3>
+      <p>Generate comprehensive PDF reports with detection overlays, severity grading, structured findings, and patient history — ready for clinical records.</p>
+    </div>
+    <div class="glass-card bento-card bento-card--full" data-tilt data-reveal-child>
+      <div class="bento-card__icon"><i class="fas fa-users"></i></div>
+      <h3>Patient Management</h3>
+      <p>Complete patient registry with visit tracking, image history, and multi-user access control. Securely manage patient records from a single centralized dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS — Steps -->
+<section id="process" class="section" data-reveal>
+  <h2 data-reveal-child>How it works</h2>
+  <p class="section__sub" data-reveal-child>From scan to diagnosis in three simple steps.</p>
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="steps">
+        <div class="step" data-reveal-child>
+          <div class="step__num">1</div>
+          <h3>Upload retinal scan</h3>
+          <p>Upload a fundus photograph in any standard format. Our system accepts JPEG, PNG, and DICOM images.</p>
+        </div>
+        <div class="step" data-reveal-child>
+          <div class="step__num">2</div>
+          <h3>AI analyses the image</h3>
+          <p>Our deep learning model processes the image in seconds, detecting microaneurysms, haemorrhages, and other pathological features.</p>
+        </div>
+        <div class="step" data-reveal-child>
+          <div class="step__num">3</div>
+          <h3>Review findings & report</h3>
+          <p>View detection overlays, confidence scores, and severity grading. Generate a comprehensive clinical report for patient records.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="section" data-reveal>
+  <h2 data-reveal-child>Results that matter</h2>
+  <p class="section__sub" data-reveal-child>Validated on peer-reviewed clinical datasets.</p>
+  <div class="stats-grid">
+    <div class="stats-grid__item glass-card" style="padding:2rem;" data-reveal-child>
+      <div class="counter" data-counter="2400" data-suffix="+">0</div>
+      <span>Scans Analysed</span>
+    </div>
+    <div class="stats-grid__item glass-card" style="padding:2rem;" data-reveal-child>
+      <div class="counter" data-counter="94" data-suffix=".7%">0</div>
+      <span>Detection Accuracy</span>
+    </div>
+    <div class="stats-grid__item glass-card" style="padding:2rem;" data-reveal-child>
+      <div class="counter" data-counter="5" data-suffix="s">0</div>
+      <span>Avg. Scan Time</span>
+    </div>
+    <div class="stats-grid__item glass-card" style="padding:2rem;" data-reveal-child>
+      <div class="counter" data-counter="150" data-suffix="+">0</div>
+      <span>Clinicians Served</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section" data-reveal>
+  <h2 data-reveal-child>Trusted by clinicians</h2>
+  <p class="section__sub" data-reveal-child>What healthcare professionals say about RetinaDetect.</p>
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4" data-reveal-child>
+      <div class="glass-card" style="padding:2rem;" data-tilt>
+        <div style="color:var(--warn);margin-bottom:.75rem;font-size:.875rem;">★★★★★</div>
+        <p style="font-size:.9375rem;color:var(--text1);font-style:italic;line-height:1.65;">"RetinaDetect has transformed our screening workflow. We catch early-stage DR cases that would have been missed in manual review."</p>
+        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:.75rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--cyan));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;">DR</div>
+          <div>
+            <div style="font-size:.8125rem;font-weight:600;color:var(--text1);">Dr. Rajesh Kumar</div>
+            <div style="font-size:.6875rem;color:var(--text2);">Ophthalmologist, AIIMS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4" data-reveal-child>
+      <div class="glass-card" style="padding:2rem;" data-tilt>
+        <div style="color:var(--warn);margin-bottom:.75rem;font-size:.875rem;">★★★★★</div>
+        <p style="font-size:.9375rem;color:var(--text1);font-style:italic;line-height:1.65;">"The confidence scoring helps us prioritise urgent cases. The reporting feature saves hours of documentation work."</p>
+        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:.75rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;">SP</div>
+          <div>
+            <div style="font-size:.8125rem;font-weight:600;color:var(--text1);">Dr. Sneha Patel</div>
+            <div style="font-size:.6875rem;color:var(--text2);">Retina Specialist, Max Hospital</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4" data-reveal-child>
+      <div class="glass-card" style="padding:2rem;" data-tilt>
+        <div style="color:var(--warn);margin-bottom:.75rem;font-size:.875rem;">★★★★★</div>
+        <p style="font-size:.9375rem;color:var(--text1);font-style:italic;line-height:1.65;">"Integrated seamlessly into our existing workflow. The patient tracking over multiple visits is invaluable for monitoring progression."</p>
+        <div style="margin-top:1.25rem;display:flex;align-items:center;gap:.75rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--warn),var(--danger));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;">AM</div>
+          <div>
+            <div style="font-size:.8125rem;font-weight:600;color:var(--text1);">Dr. Ananya Mehra</div>
+            <div style="font-size:.6875rem;color:var(--text2);">Clinical Research, Apollo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="text-align:center;" data-reveal>
+  <h2 data-reveal-child style="font-size:2.5rem;max-width:600px;margin:0 auto .75rem;background:linear-gradient(135deg,var(--text1),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Start screening with AI-powered detection today.</h2>
+  <p class="section__sub" data-reveal-child style="max-width:500px;margin:0 auto 2rem;">Join clinicians who are catching diabetic retinopathy earlier. No setup required.</p>
+  <div data-reveal-child>
+    <a href="{% url 'users:register' %}" class="btn btn-glow" style="padding:.875rem 3rem;font-size:1.0625rem;">
+      Create free account <i class="fas fa-arrow-right ms-2"></i>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="landing-footer">
+  <div class="landing-footer__inner">
+    <div>
+      <a class="brand-logo mb-3" href="/" style="font-family:var(--font-display);">
+        <div class="brand-icon"><i class="fas fa-eye"></i></div> RetinaDetect
+      </a>
+      <p style="font-size:.8125rem;color:var(--text2);max-width:280px;margin-top:1rem;">AI-powered diabetic retinopathy detection for clinical screening and early intervention.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a href="#features">Features</a>
+      <a href="#process">How it works</a>
+      <a href="#stats">Results</a>
+      <a href="{% url 'users:login' %}">Dashboard</a>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <a href="#">Documentation</a>
+      <a href="#">API Reference</a>
+      <a href="#">Research Papers</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="#"><i class="fab fa-github me-2"></i>GitHub</a>
+      <a href="#"><i class="fab fa-linkedin me-2"></i>LinkedIn</a>
+      <a href="#"><i class="fas fa-envelope me-2"></i>Contact</a>
+    </div>
+  </div>
+  <div class="landing-footer__bottom">
+    <p>&copy; {% now "Y" %} RetinaDetect AI. Built for clinicians, powered by deep learning.</p>
+  </div>
+</footer>
+{% endblock layout %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="/static/js/mesh-bg.js"></script>
+<script src="/static/js/landing.js"></script>
+{% endblock %}

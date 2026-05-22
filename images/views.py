@@ -54,20 +54,23 @@ def image_upload(request):
     if request.method == 'POST':
         form = RetinaImageForm(request.POST, request.FILES, user=request.user)
         if form.is_valid():
-            image = form.save(commit=False)
-            image.uploaded_by = request.user
-            
-            file_extension = os.path.splitext(image.original_image.name)[1].upper().replace('.', '')
-            if file_extension in ['JPG', 'JPEG']:
-                image.image_format = 'JPEG'
-            elif file_extension == 'PNG':
-                image.image_format = 'PNG'
-            elif file_extension == 'TIFF':
-                image.image_format = 'TIFF'
-            
-            image.save()
-            messages.success(request, 'Image uploaded successfully! Now you can run detection on it.')
-            return redirect('images:image_detail', pk=image.pk)
+            try:
+                image = form.save(commit=False)
+                image.uploaded_by = request.user
+                
+                file_extension = os.path.splitext(image.original_image.name)[1].upper().replace('.', '')
+                if file_extension in ['JPG', 'JPEG']:
+                    image.image_format = 'JPEG'
+                elif file_extension == 'PNG':
+                    image.image_format = 'PNG'
+                elif file_extension == 'TIFF':
+                    image.image_format = 'TIFF'
+                
+                image.save()
+                messages.success(request, 'Image uploaded successfully! Now you can run detection on it.')
+                return redirect('images:image_detail', pk=image.pk)
+            except Exception as e:
+                messages.error(request, f"An error occurred while saving the image: {str(e)}")
     else:
         form = RetinaImageForm(user=request.user)
     

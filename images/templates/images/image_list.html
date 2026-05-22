@@ -1,123 +1,123 @@
 {% extends 'base.html' %}
-
 {% block title %}Images - RetinaDetect{% endblock %}
+{% block page_title %}Image Library{% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Retina Images</h2>
-            <div>
-                <a href="{% url 'images:upload' %}" class="btn btn-primary me-2">
-                    <i class="fas fa-upload me-2"></i>Single Upload
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in-up stagger-1">
+    <div>
+        <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.25rem;">Retina Images</h2>
+        <p style="font-size:.875rem;color:var(--text2);margin:0;">View and manage uploaded patient scans.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'images:batch_upload' %}" class="btn btn-outline-secondary" style="padding:.5rem 1rem;">
+            <i class="fas fa-folder-plus me-2"></i>Batch Upload
+        </a>
+        <a href="{% url 'images:upload' %}" class="btn btn-glow" style="padding:.5rem 1rem;">
+            <i class="fas fa-upload me-2"></i>Single Upload
+        </a>
+    </div>
+</div>
+
+<div class="glass-card fade-in-up stagger-2" style="padding:0;">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span style="font-weight:600;color:var(--text1);font-family:var(--font-display);">
+            <i class="fas fa-images me-2" style="color:var(--accent);"></i>All Images
+        </span>
+    </div>
+    <div class="card-body p-0">
+        {% if images %}
+        <div class="table-responsive">
+            <table class="table table-sortable mb-0">
+                <thead>
+                    <tr>
+                        <th data-no-sort>Preview</th>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Format</th>
+                        <th>Status</th>
+                        <th>MAs</th>
+                        <th data-no-sort></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for image in images %}
+                    <tr>
+                        <td>
+                            <img src="{{ image.original_image.url }}" 
+                                 alt="Retina" 
+                                 class="rounded"
+                                 style="width:44px;height:44px;object-fit:cover;border:1px solid var(--border);">
+                        </td>
+                        <td>
+                            <div style="font-weight:500;color:var(--text1);font-size:.875rem;">{{ image.patient.first_name }} {{ image.patient.last_name }}</div>
+                            <div style="font-family:var(--font-mono);font-size:.6875rem;color:var(--text2);">{{ image.patient.patient_id }}</div>
+                        </td>
+                        <td style="font-size:.8125rem;color:var(--text2);" data-sort="{{ image.upload_date|date:'Y-m-d H:i' }}">{{ image.upload_date|date:"M d, Y H:i" }}</td>
+                        <td><span class="badge bg-secondary">{{ image.image_format }}</span></td>
+                        <td>
+                            {% if image.detection_result %}
+                                {% if image.detection_result.status == 'completed' %}
+                                <span class="badge-severity badge-severity--ok">Processed</span>
+                                {% elif image.detection_result.status == 'processing' %}
+                                <span class="badge-severity badge-severity--warn">Processing</span>
+                                {% elif image.detection_result.status == 'failed' %}
+                                <span class="badge-severity badge-severity--danger">Failed</span>
+                                {% else %}
+                                <span class="badge-severity" style="color:var(--text2);background:rgba(255,255,255,.05);">{{ image.detection_result.status }}</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="badge-severity" style="color:var(--text2);background:rgba(255,255,255,.05);">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if image.detection_result and image.detection_result.status == 'completed' %}
+                            <span style="font-family:var(--font-mono);font-size:.875rem;">{{ image.detection_result.microaneurysms_count }}</span>
+                            {% else %}
+                            <span style="color:var(--text2);">—</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <div class="d-flex gap-1 justify-content-end">
+                                <a href="{% url 'images:image_detail' image.pk %}" class="btn btn-outline-primary" style="font-size:.6875rem;padding:.2rem .5rem;" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                {% if not image.detection_result %}
+                                <a href="{% url 'detection:detect' image.pk %}" class="btn btn-glow" style="font-size:.6875rem;padding:.2rem .5rem;" title="Detect MAs">
+                                    <i class="fas fa-search"></i>
+                                </a>
+                                {% elif image.detection_result.status == 'completed' %}
+                                <a href="{% url 'detection:result' image.detection_result.pk %}" class="btn btn-outline-info" style="font-size:.6875rem;padding:.2rem .5rem;" title="View Results">
+                                    <i class="fas fa-chart-bar"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <div style="width:48px;height:48px;border-radius:12px;background:rgba(100,80,255,.1);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--accent);">
+                <i class="fas fa-images fa-lg"></i>
+            </div>
+            <h4 style="font-family:var(--font-display);font-size:1.125rem;font-weight:700;">No Images Found</h4>
+            <p style="font-size:.875rem;color:var(--text2);margin-bottom:1.25rem;">Get started by uploading your first retina image.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a href="{% url 'images:upload' %}" class="btn btn-glow">
+                    <i class="fas fa-upload me-2"></i>Upload Image
                 </a>
-                <a href="{% url 'images:batch_upload' %}" class="btn btn-outline-primary">
+                <a href="{% url 'images:batch_upload' %}" class="btn btn-outline-secondary">
                     <i class="fas fa-folder-plus me-2"></i>Batch Upload
                 </a>
             </div>
         </div>
+        {% endif %}
     </div>
 </div>
+{% endblock %}
 
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title mb-0">
-                    <i class="fas fa-images me-2"></i>All Images
-                </h5>
-            </div>
-            <div class="card-body">
-                {% if images %}
-                <div class="table-responsive">
-                    <table class="table table-hover">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Preview</th>
-                                <th>Patient</th>
-                                <th>Upload Date</th>
-                                <th>Format</th>
-                                <th>Status</th>
-                                <th>Microaneurysms</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for image in images %}
-                            <tr>
-                                <td>
-                                    <img src="{{ image.original_image.url }}" 
-                                         alt="Retina Image" 
-                                         class="rounded"
-                                         style="width: 60px; height: 60px; object-fit: cover;">
-                                </td>
-                                <td>
-                                    <strong>{{ image.patient.first_name }} {{ image.patient.last_name }}</strong>
-                                    <br>
-                                    <small class="text-muted">ID: {{ image.patient.patient_id }}</small>
-                                </td>
-                                <td>{{ image.upload_date|date:"M d, Y H:i" }}</td>
-                                <td>
-                                    <span class="badge bg-secondary">{{ image.image_format }}</span>
-                                </td>
-                                <td>
-                                    {% if image.detection_result %}
-                                        {% if image.detection_result.status == 'completed' %}
-                                        <span class="badge bg-success">Processed</span>
-                                        {% elif image.detection_result.status == 'processing' %}
-                                        <span class="badge bg-warning">Processing</span>
-                                        {% elif image.detection_result.status == 'failed' %}
-                                        <span class="badge bg-danger">Failed</span>
-                                        {% else %}
-                                        <span class="badge bg-secondary">{{ image.detection_result.status }}</span>
-                                        {% endif %}
-                                    {% else %}
-                                        <span class="badge bg-light text-dark">Pending</span>
-                                    {% endif %}
-                                </td>
-                                <td>
-                                    {% if image.detection_result and image.detection_result.status == 'completed' %}
-                                    <span class="badge bg-info">{{ image.detection_result.microaneurysms_count }}</span>
-                                    {% else %}
-                                    <span class="text-muted">-</span>
-                                    {% endif %}
-                                </td>
-                                <td>
-                                    <div class="btn-group btn-group-sm">
-                                        <a href="{% url 'images:image_detail' image.pk %}" class="btn btn-outline-primary" title="View Details">
-                                            <i class="fas fa-eye"></i>
-                                        </a>
-                                        {% if not image.detection_result %}
-                                        <a href="{% url 'detection:detect' image.pk %}" class="btn btn-outline-success" title="Detect Microaneurysms">
-                                            <i class="fas fa-search"></i>
-                                        </a>
-                                        {% elif image.detection_result.status == 'completed' %}
-                                        <a href="{% url 'detection:result' image.detection_result.pk %}" class="btn btn-outline-info" title="View Results">
-                                            <i class="fas fa-chart-bar"></i>
-                                        </a>
-                                        {% endif %}
-                                    </div>
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-                {% else %}
-                <div class="text-center py-5">
-                    <i class="fas fa-image fa-4x text-muted mb-3"></i>
-                    <h4>No Images Found</h4>
-                    <p class="text-muted">Get started by uploading your first retina image.</p>
-                    <a href="{% url 'images:upload' %}" class="btn btn-primary me-2">
-                        <i class="fas fa-upload me-2"></i>Upload Image
-                    </a>
-                    <a href="{% url 'images:batch_upload' %}" class="btn btn-outline-primary">
-                        <i class="fas fa-folder-plus me-2"></i>Batch Upload
-                    </a>
-                </div>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-</div>
+{% block extra_js %}
+<script src="/static/js/table-sort.js"></script>
 {% endblock %}
